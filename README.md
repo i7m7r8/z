@@ -24,20 +24,30 @@ Live: https://i7m7r8.github.io/z/ — repo: https://github.com/i7m7r8/z
 TMDB themselves say it: there is no public API key, and the API is free
 for non-commercial use with a personal key. Any site using a "public" key
 is using somebody else's leaked key, which can be revoked at any time.
+A static GitHub Pages site cannot hide a key at all — anything in the
+frontend is visible to every visitor. So the key must live somewhere
+else. Two free ways, both already built in:
+
+* **Solution 1 — serverless proxy (live search):** `proxy/` holds a
+  Cloudflare Worker (free tier) that keeps the key as a secret and
+  forwards read-only TMDB requests. Deploy it (see `proxy/README.md`),
+  then paste its URL in the site's Settings → Proxy URL. Live TMDB
+  search then works for every visitor, key nowhere in the site.
+* **Solution 2 — build-time data (already live):** repo → Settings →
+  Secrets and variables → Actions → New repository secret, name
+  `TMDB_API_KEY`, value the key. Every push then runs
+  `tools/fetch_tmdb.py` and bakes fresh trending titles into
+  `dist/tmdb.json`. Visitors never see a key prompt.
 
 Get a free key in 2 minutes: themoviedb.org → sign up → Settings → API
-→ create a v3 API key. Then either:
+→ create a v3 API key. Or paste a key in the site's Settings for direct
+live search in your own browser only (stored in `localStorage`, sent
+only to `api.themoviedb.org`).
 
-* **Auto-updating site (recommended):** repo → Settings → Secrets and
-  variables → Actions → New repository secret, name `TMDB_API_KEY`,
-  value the key. Every push then bakes fresh trending titles into the
-  site. Visitors never see a key prompt.
-* **Live search in your browser:** open the site → Settings → paste the
-  key. Stored only in your browser's `localStorage`, sent only to
-  `api.themoviedb.org`.
-
-Without any key the site still works: search and browsing use the
-built-in catalog with real TMDB posters.
+**No key at all?** The site still works: browsing and search use the
+built-in catalog with real TMDB posters, and All-sources search also
+goes live to **TVmaze** (`api.tvmaze.com` — free, keyless,
+CORS-enabled) for TV shows, with no key and no account.
 
 ## Search — two modes
 
