@@ -1,0 +1,7 @@
+name = "verdant-tmdb-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-03"
+
+# Deploy with: wrangler secret put TMDB_API_KEY
+# then: wrangler deploy
+# (Or paste worker.js in the Cloudflare dashboard and add the secret there.)
